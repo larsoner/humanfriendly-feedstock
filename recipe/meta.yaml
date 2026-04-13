@@ -9,7 +9,7 @@ source:
   sha256: 6b0b831ce8f15f7300721aa49829fc4e83921a9a301cc7f606be6686a2288ddc
 
 build:
-  number: 8
+  number: 9
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   entry_points:
@@ -22,7 +22,7 @@ requirements:
     - setuptools
   run:
     - python >={{ python_min }}
-    - pyreadline3  # [win]
+    - pyreadline3  # [win and py<310]
     - __unix  # [unix]
     - __win   # [win]
 
